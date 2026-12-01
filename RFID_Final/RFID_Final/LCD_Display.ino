@@ -1,3 +1,19 @@
+/*
+  16×2 LCD to Arduino Uno R3
+  VSS       → GND
+  VDD       → 5V
+  VO        → Contrast potentiometer center pin
+  RS        → D8
+  RW        → GND
+  E         → A0 (moved from D11, which the RFID reader uses for MOSI)
+  D0 to D3  → Unused
+  D4        → D4
+  D5        → D5
+  D6        → D6
+  D7        → D7
+  A / LED+  → Backlight supply through a resistor if required
+  K / LED−  → GND
+*/
 
 #include <LiquidCrystal.h>
 
