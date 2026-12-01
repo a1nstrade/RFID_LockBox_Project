@@ -1,3 +1,9 @@
+/*
+  Servo motor connections
+  Signal    → Arduino A1
+  Power     → External regulated supply rated for the servo
+  Ground    → External supply ground and Arduino GND
+*/
 
 #include <SPI.h>
 #include <MFRC522.h>
