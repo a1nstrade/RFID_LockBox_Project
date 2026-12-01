@@ -1,3 +1,17 @@
+/*
+  MFRC522 RFID reader to Arduino Uno R3
+  SDA / SS  → D10
+  SCK       → D13
+  MOSI      → D11
+  MISO      → D12
+  IRQ       → Unused
+  GND       → GND
+  RST       → D9
+  3.3V      → 3.3V
+
+  Use 3.3V level shifting on signals from the Uno to the reader:
+  SDA / SS, SCK, MOSI, and RST.
+*/
 #include <SPI.h>
 #include <MFRC522.h>
 
