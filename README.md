@@ -1,48 +1,26 @@
 # RFID Lock Box
 
-This project is going to be a Lock Box that will function with RFID authentication using an Arduino Uno.
+We built this RFID lock box for our ECE 100 final project. Instead of turning a key, the user holds a card up to the reader. An Arduino Uno checks the card’s ID, controls a servo that moves the lock, and shows the result on an LCD.
 
-This system will be used to detect authorized cards or tags and a servo motor to control the auto-locking of the mechanism. The LCD Display will be used to tell the user whether they have access or not.
+**Project status:** Complete.
 
-# - Objectives
+## How it works
 
-- Make an RFID authentication system using Arduino
-- Control the locking mechanism electronically with a motor
-- Display access status through the LCD Display
-- Put the components into a functional lock box
-- Build a big enough lock box to fit components and item(s)
-- Test and prove the reliability of the system
+1. At startup, the Arduino moves the servo to the locked position (0°). The LCD prompts the user with `Scan Your Card`.
+2. When the MFRC522 reader detects a card or tag, the Arduino compares its unique identifier (UID) with the one authorized UID stored in the sketch. The length and every byte must match.
+3. For a match, the LCD shows `ACCESS GRANTED` and the servo turns to 90°. After five seconds, the servo returns to 0° and the LCD shows `BOX LOCKED`. The Arduino ignores additional scans during those five seconds.
+4. For an unknown card or tag, the servo stays locked. The LCD shows `ACCESS DENIED` and `Invalid Card` for two seconds, then prompts the user to scan again.
 
-# - Hardware
+## Hardware
 
-- Arduino Uno
-- RFID reader and RFID cards
-- Servo motor
-- 16×2 LCD display
-- Breadboard and jumper wires
-- Power supply
-- Cardboard lock box enclosure
+Arduino Uno, MFRC522 RFID reader, RFID card and tag, servo motor, 16 × 2 LCD, breadboard, jumper wires, power supply, and lock box enclosure.
 
-# - Software
+## Arduino sketch
 
-Programming Language: Arduino C++
-Development Environment: Arduino IDE
-Version Control: Git and GitHub
+Open [RFID_Final.ino](RFID_Final/RFID_Final/RFID_Final.ino) in the Arduino IDE. All three files belong to the same sketch and open as tabs.
 
-# ! ! Project Status
+* [RFID_Final.ino](RFID_Final/RFID_Final/RFID_Final.ino) controls the servo, tracks the five second unlock interval, and selects the message for each scan.
+* [RFID_Functions.ino](RFID_Final/RFID_Final/RFID_Functions.ino) reads the card and compares its UID with the stored ID.
+* [LCD_Display.ino](RFID_Final/RFID_Final/LCD_Display.ino) initializes the display and writes its two lines of text.
 
-In development...
-
-# How It Works (Roughly)
-
-1) The RFID reader scans a card or tag.
-2) The Arduino checks whether the card is authorized.
-3) If authorized, the locking mechanism is activated.
-4) The LCD displays the authentication result.
-5) The system returns to its locked state after a specified interval.
-
-# Development
-
-This project is being developed collaboratively as part of an introductory engineering course.
-
-The repository documents software development, hardware integration, and testing progress.
+The sketch uses the `SPI`, `MFRC522`, `Servo`, and `LiquidCrystal` libraries. To run it, select **Arduino Uno** and the port connected to the board, then upload the sketch.
