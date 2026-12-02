@@ -20,7 +20,52 @@ https://github.com/user-attachments/assets/b06a94b6-99bb-45ab-83b5-f3f904812f27
 
 ## Hardware
 
-Arduino Uno, MFRC522 RFID reader, RFID card and tag, servo motor, 16 × 2 LCD, breadboard, jumper wires, power supply, and lock box enclosure.
+Arduino Uno, MFRC522 RFID reader, RFID card and tag, servo motor, 16 × 2 LCD, breadboard, jumper wires, power supply, and lock box enclosure, and LCD contrast potentiometer.
+
+## Wiring
+
+### MFRC522 RFID reader
+
+| Reader pin | Connection |
+| --- | --- |
+| SDA / SS | Uno D10 |
+| SCK | Uno D13 |
+| MOSI | Uno D11 |
+| MISO | Uno D12 |
+| IRQ | Unused |
+| GND | Uno GND |
+| RST | Uno D9 |
+| 3.3V | Uno 3.3V |
+
+Use 3.3 V level shifting on the signals from the Uno to the reader (SDA / SS, SCK, MOSI, and RST).
+
+### 16 × 2 LCD
+
+| LCD pin | Connection |
+| --- | --- |
+| VSS | Uno GND |
+| VDD | Uno 5V |
+| VO | Center pin of the contrast potentiometer |
+| RS | Uno D8 |
+| RW | Uno GND |
+| E | Uno A0 |
+| D0 to D3 | Unused |
+| D4 | Uno D4 |
+| D5 | Uno D5 |
+| D6 | Uno D6 |
+| D7 | Uno D7 |
+| A / LED+ | Backlight supply through a resistor if required by the display |
+| K / LED− | Uno GND |
+
+The LCD uses A0 for its enable signal because the RFID reader uses D11 for MOSI.
+
+### Servo motor
+
+| Servo lead | Connection |
+| --- | --- |
+| Signal | Uno A1 |
+| Power | External regulated supply rated for the servo |
+| Ground | External supply ground and Uno GND |
 
 ## Arduino sketch
 
@@ -31,3 +76,4 @@ Open [RFID_Final.ino](RFID_Final/RFID_Final/RFID_Final.ino) in the Arduino IDE. 
 * [LCD_Display.ino](RFID_Final/RFID_Final/LCD_Display.ino) initializes the display and writes its two lines of text.
 
 The sketch uses the `SPI`, `MFRC522`, `Servo`, and `LiquidCrystal` libraries. To run it, select **Arduino Uno** and the port connected to the board, then upload the sketch.
+To register a different card, open the Serial Monitor at 9600 baud and scan the card. Copy the printed UID bytes into `authorizedUID` in `RFID_Functions.ino`, then upload the sketch again.
