@@ -4,6 +4,13 @@ We built this RFID lock box for our ECE 100 final project. Instead of turning a 
 
 **Project status:** Complete.
 
+**Project team:** [@a1nstrade](https://github.com/a1nstrade) and [@AlexVilla1224](https://github.com/AlexVilla1224)
+
+## Demo
+
+https://github.com/user-attachments/assets/b06a94b6-99bb-45ab-83b5-f3f904812f27
+
+
 ## How it works
 
 1. At startup, the Arduino moves the servo to the locked position (0°). The LCD prompts the user with `Scan Your Card`.
