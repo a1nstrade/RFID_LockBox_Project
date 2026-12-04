@@ -13,11 +13,11 @@
 #define SERVO_PIN A1
 
 // Angles used for the locking mechanism
-const int LOCKED_ANGLE = 0;
+const int LOCKED_ANGLE = 180;
 const int UNLOCKED_ANGLE = 90;
 
-// Keep the box unlocked for 5 seconds
-const unsigned long UNLOCK_TIME = 5000;
+// Keep the box unlocked for 10 seconds
+const unsigned long UNLOCK_TIME = 10000;
 
 // Create servo motor object
 Servo lockServo;
@@ -39,43 +39,41 @@ void setupLCD();
 void displayReady();
 void displayMessage(const char* line1, const char* line2);
 
-// Initialize servo motor
+// initialize servo motor
 
 void setupServo() {
 
   lockServo.attach(SERVO_PIN);
 
-  // Start the servo in the locked position
+  // start servo in locked poisiton when program begins
   lockServo.write(LOCKED_ANGLE);
 
   Serial.println("Servo Motor Ready");
 }
 
-// Unlock the box
-
+// unlock box
 void unlockBox() {
 
   Serial.println("ACCESS GRANTED");
   Serial.println("Unlocking Box...");
 
-  // Rotate servo to unlocked position
+  // rotate servo  to its unlocked position
   lockServo.write(UNLOCKED_ANGLE);
 
-  // Record when the box was unlocked
+  // record when box was unlocked
   unlockStartTime = millis();
 
   boxUnlocked = true;
 }
 
 
-// Lock the box
-
+// lock the box
 void lockBox() {
 
-  // Rotate servo to locked position
+  // roatteo servo to its locked position
   lockServo.write(LOCKED_ANGLE);
 
-  // Update box status
+  // update box status
   boxUnlocked = false;
 
   Serial.println("Box Locked.");
@@ -101,7 +99,7 @@ void setup() {
   // Initialize LCD
   setupLCD();
 
-  // Display ready message
+  // disply  ready message onto LCD
   displayReady();
 
   Serial.println("RFID Lock Box Ready.");
@@ -109,9 +107,7 @@ void setup() {
 }
 
 
-// -----------------------------------
-// LOOP: Runs continuously
-// -----------------------------------
+// loop runs continuously
 
 void loop() {
 
@@ -123,11 +119,11 @@ void loop() {
       lockBox();
     }
 
-    // Do not read cards while unlocked
+    // dont read cards while unlocked
     return;
   }
 
-  // Step 1: Detect a card or tag
+  // Step 1: detect card or tag
   if (!readCard()) {
     return;
   }
