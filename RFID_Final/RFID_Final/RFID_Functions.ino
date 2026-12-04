@@ -22,12 +22,12 @@
 //Create the RFID reader object
 MFRC522 rfid(SS_PIN, RST_PIN);
 
-//The AUTHORIZED Card
+// the AUTHORIZED Card ID
 const byte authorizedUID[] = {
   0x5A, 0x74, 0x17, 0xA5
 };
 
-//Initialize the RFID reader
+// initialize the RFID reader
 void setupRFID() {
   SPI.begin();
   rfid.PCD_Init();
@@ -35,18 +35,18 @@ void setupRFID() {
   Serial.println("RFID Reader Ready.");
 }
 
-//Detect and read a card/tag
+// detect and read a card/tag
 bool readCard() {
-  //RFID card nearby?
+  // is any RFID card nearby?
   if (!rfid.PICC_IsNewCardPresent()) {
     return false;
   }
-  //Read the card's UID
+  // read card's UID
   if (!rfid.PICC_ReadCardSerial()) {
     return false;
   }
   Serial.print("Scanned UID: ");
-  //Print each UID byte
+  // print each UID byte
   for (byte i = 0; i < rfid.uid.size; i++) {
 
     if (rfid.uid.uidByte[i] < 0x10) {
@@ -59,19 +59,19 @@ bool readCard() {
   return true;
 }
 
-//Check if card is authorized
+// check if card is authorized
 bool isAuthorized() {
   //UID must have the same length
   if (rfid.uid.size != sizeof(authorizedUID)) {
     return false;
   }
-  //Compare every UID byte
+  // compare every UID byte
   for (byte i = 0; i < rfid.uid.size; i++) {
     if (rfid.uid.uidByte[i] != authorizedUID[i]) {
       return false;
     }
   }
-  //All bytes matched
+  // all bytes matched
   return true;
 }
 // End communication with card

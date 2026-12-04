@@ -42,8 +42,7 @@ void setupLCD() {
 }
 
 // Display a two-line message
-void displayMessage(const char* line1,
-                    const char* line2) {
+void displayMessage(const char* line1, const char* line2) {
   lcd.clear();
 
   lcd.setCursor(0, 0);
@@ -55,6 +54,5 @@ void displayMessage(const char* line1,
 
 // Display ready screen
 void displayReady() {
-  displayMessage("RFID Lockbox",
-                 "Scan Your Card");
+  displayMessage("RFID Lockbox", "Scan Your Card");
 }

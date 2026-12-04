@@ -70,7 +70,7 @@ void unlockBox() {
 // lock the box
 void lockBox() {
 
-  // roatteo servo to its locked position
+  // rotate servo to its locked position
   lockServo.write(LOCKED_ANGLE);
 
   // update box status
@@ -80,23 +80,22 @@ void lockBox() {
   Serial.println("Scan your card or tag...");
 
   // Update the LCD display
-  displayMessage("BOX LOCKED",
-                 "Scan Your Card");
+  displayMessage("BOX LOCKED", "Scan Your Card");
 }
 
-// SETUP: Runs once at startup
+// SETUP runs once at the startup
 
 void setup() {
 
   Serial.begin(9600);
 
-  // Initialize RFID reader
+  // initialize RFID reader
   setupRFID();
 
-  // Initialize servo motor
+  // initialize servo motor
   setupServo();
 
-  // Initialize LCD
+  // initialize LCD
   setupLCD();
 
   // disply  ready message onto LCD
@@ -118,7 +117,6 @@ void loop() {
     if (millis() - unlockStartTime >= UNLOCK_TIME) {
       lockBox();
     }
-
     // dont read cards while unlocked
     return;
   }
@@ -127,7 +125,6 @@ void loop() {
   if (!readCard()) {
     return;
   }
-
   // Step 2: Check UID authorization
   bool authorized = isAuthorized();
 
@@ -138,8 +135,7 @@ void loop() {
   if (authorized) {
 
     // White card is authorized
-    displayMessage("ACCESS GRANTED",
-                   "Box Unlocked");
+    displayMessage("ACCESS GRANTED", "Box Unlocked");
 
     unlockBox();
 
@@ -149,8 +145,7 @@ void loop() {
     Serial.println("ACCESS DENIED");
     Serial.println("Box remains locked!");
 
-    displayMessage("ACCESS DENIED",
-                   "Invalid Card");
+    displayMessage("ACCESS DENIED", "Invalid Card");
 
     delay(2000);
 
